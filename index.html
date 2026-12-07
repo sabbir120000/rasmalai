@@ -16,8 +16,8 @@
             --secondary: #4facfe;
             --p-rgb: 0, 242, 254;
             --s-rgb: 79, 172, 254;
-            --bg: #090d16;
-            --surface: rgba(18, 24, 38, 0.7);
+            --bg: #05070e;
+            --surface: rgba(14, 20, 36, 0.75);
             --border: rgba(255, 255, 255, 0.08);
             --text-title: #ffffff;
             --text-sub: #94a3b8;
@@ -37,151 +37,167 @@
             min-height: 100vh;
             overflow-x: hidden;
             background-image: 
-                radial-gradient(circle at 10% 0%, rgba(var(--p-rgb), 0.18) 0%, transparent 40%),
-                radial-gradient(circle at 90% 100%, rgba(var(--s-rgb), 0.15) 0%, transparent 45%);
+                radial-gradient(circle at 10% 5%, rgba(var(--p-rgb), 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 90% 95%, rgba(var(--s-rgb), 0.14) 0%, transparent 50%);
             background-attachment: fixed;
         }
 
-        #app { max-width: 460px; margin: 0 auto; padding-bottom: 115px; position: relative; }
-        .page { display: none; padding: 16px; animation: enterSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-        .page.active { display: block; }
-        @keyframes enterSlide { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        #app { max-width: 460px; margin: 0 auto; padding-bottom: 125px; position: relative; }
+        
+        .page { display: none; padding: 16px; opacity: 0; transform: translateY(12px) scale(0.98); transition: opacity 0.3s ease, transform 0.3s ease; }
+        .page.active { display: block; opacity: 1; transform: translateY(0) scale(1); animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes pageEnter { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-        /* Modern Glass Card */
+        /* Professional Glassmorphism Card */
         .glass-card {
             background: var(--surface);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            border-radius: 26px;
+            padding: 22px;
+            margin-bottom: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
             position: relative;
             overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(var(--p-rgb), 0.3);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+            transform: translateY(-2px);
         }
 
         /* Top Header */
         .header-box {
-            padding: 30px 20px 20px;
+            padding: 38px 20px 22px;
             text-align: center;
-            background: linear-gradient(180deg, rgba(var(--p-rgb), 0.12) 0%, transparent 100%);
+            background: linear-gradient(180deg, rgba(var(--p-rgb), 0.15) 0%, transparent 100%);
             border-bottom: 1px solid var(--border);
-            border-radius: 0 0 28px 28px;
-            margin-bottom: 8px;
+            border-radius: 0 0 34px 34px;
+            margin-bottom: 10px;
         }
-        .avatar-wrap { position: relative; width: 84px; height: 84px; margin: 0 auto 12px; }
+        .avatar-wrap { position: relative; width: 90px; height: 90px; margin: 0 auto 12px; }
         #user-photo {
             width: 100%; height: 100%;
             border-radius: 50%;
-            border: 2px solid var(--primary);
+            border: 2.5px solid var(--primary);
             object-fit: cover;
-            box-shadow: 0 0 20px rgba(var(--p-rgb), 0.4);
+            box-shadow: 0 0 25px rgba(var(--p-rgb), 0.5);
+            animation: avatarPulse 3s infinite alternate;
+        }
+        @keyframes avatarPulse {
+            0% { box-shadow: 0 0 15px rgba(var(--p-rgb), 0.3); transform: scale(1); }
+            100% { box-shadow: 0 0 28px rgba(var(--p-rgb), 0.65); transform: scale(1.02); }
         }
         .verified-badge {
             position: absolute; bottom: 0; right: 2px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff; width: 22px; height: 22px;
+            color: #05070e; width: 25px; height: 25px;
             border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 10px; border: 2.5px solid var(--bg);
+            font-size: 11px; font-weight: 800; border: 2.5px solid var(--bg);
         }
-        #user-name { font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.3px; }
+        #user-name { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.3px; }
 
         .balance-chip {
             display: inline-flex; align-items: center; gap: 8px;
             background: rgba(var(--p-rgb), 0.08);
             border: 1px solid rgba(var(--p-rgb), 0.3);
-            padding: 6px 18px; border-radius: 30px;
+            padding: 7px 22px; border-radius: 35px;
             font-size: 0.95rem; font-weight: 700;
         }
-        .balance-chip span { color: var(--primary); font-size: 1.15rem; font-weight: 800; }
-        .currency-icon-badge { width: 18px; height: 18px; object-fit: contain; vertical-align: middle; border-radius: 50%; }
+        .balance-chip span { color: var(--primary); font-size: 1.25rem; font-weight: 800; }
+        .currency-icon-badge { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; border-radius: 50%; }
 
         /* Home Action Buttons */
         .home-actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
         .home-action-card {
-            background: linear-gradient(135deg, rgba(var(--p-rgb), 0.12) 0%, rgba(18, 24, 38, 0.8) 100%);
+            background: linear-gradient(135deg, rgba(var(--p-rgb), 0.12) 0%, rgba(14, 20, 36, 0.9) 100%);
             border: 1px solid rgba(var(--p-rgb), 0.3);
-            border-radius: 16px; padding: 14px 12px;
+            border-radius: 18px; padding: 14px;
             display: flex; align-items: center; gap: 10px;
-            cursor: pointer; transition: all 0.2s ease;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.25); text-align: left;
+            cursor: pointer; transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.3); text-align: left;
         }
-        .home-action-card:active { transform: scale(0.97); }
+        .home-action-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+        .home-action-card:active { transform: scale(0.96); }
         .home-action-card.secondary {
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(18, 24, 38, 0.8) 100%);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(14, 20, 36, 0.9) 100%);
             border-color: rgba(245, 158, 11, 0.35);
         }
         .home-action-icon {
-            width: 38px; height: 38px; border-radius: 12px;
+            width: 40px; height: 40px; border-radius: 12px;
             display: flex; align-items: center; justify-content: center;
-            background: rgba(var(--p-rgb), 0.2); color: var(--primary); font-size: 1.1rem; flex-shrink: 0;
+            background: rgba(var(--p-rgb), 0.2); color: var(--primary); font-size: 1.15rem; flex-shrink: 0;
         }
         .home-action-card.secondary .home-action-icon { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
         .home-action-text { font-size: 0.86rem; font-weight: 700; color: #ffffff; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-        /* Stats Grid */
-        .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; }
-        .metric-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; position: relative; }
+        /* Metrics Grid */
+        .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+        .metric-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px; position: relative; transition: 0.25s; }
+        .metric-box:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
         .metric-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-        .metric-top h4 { font-size: 0.75rem; text-transform: uppercase; color: var(--text-sub); font-weight: 600; letter-spacing: 0.5px; }
-        .metric-top i { color: var(--primary); font-size: 0.95rem; opacity: 0.9; }
-        .metric-box p { font-size: 1.35rem; font-weight: 800; color: #fff; }
+        .metric-top h4 { font-size: 0.75rem; text-transform: uppercase; color: var(--text-sub); font-weight: 700; letter-spacing: 0.5px; }
+        .metric-top i { color: var(--primary); font-size: 1rem; opacity: 0.9; }
+        .metric-box p { font-size: 1.45rem; font-weight: 800; color: #fff; }
 
         /* Wallet Display Card */
         .wallet-banner {
-            background: linear-gradient(135deg, rgba(var(--p-rgb), 0.15) 0%, rgba(var(--s-rgb), 0.05) 100%);
+            background: linear-gradient(135deg, rgba(var(--p-rgb), 0.18) 0%, rgba(var(--s-rgb), 0.06) 100%);
             border: 1px solid rgba(var(--p-rgb), 0.35);
-            border-radius: 22px; padding: 22px; margin-bottom: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3); position: relative;
+            border-radius: 26px; padding: 24px; margin-bottom: 20px;
+            box-shadow: 0 14px 35px rgba(0,0,0,0.4); position: relative;
         }
         .wallet-banner h3 { font-size: 0.85rem; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
-        .wallet-banner h1 { font-size: 2.3rem; font-weight: 800; margin: 8px 0; color: #fff; }
+        .wallet-banner h1 { font-size: 2.5rem; font-weight: 800; margin: 8px 0; color: #fff; }
         .wallet-banner h1 small { font-size: 1rem; color: var(--primary); }
-        .progress-track { height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 10px; overflow: hidden; margin-top: 15px; }
+        .progress-track { height: 7px; background: rgba(255, 255, 255, 0.08); border-radius: 10px; overflow: hidden; margin-top: 15px; }
         .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 10px; transition: width 0.4s; }
 
         /* Action Buttons */
         .btn-action-ad {
-            width: 100%; padding: 18px; border: none; border-radius: 16px;
+            width: 100%; padding: 18px; border: none; border-radius: 18px;
             background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: #ffffff; font-size: 1.1rem; font-weight: 800; cursor: pointer;
-            box-shadow: 0 8px 25px rgba(var(--p-rgb), 0.35);
+            color: #05070e; font-size: 1.1rem; font-weight: 800; cursor: pointer;
+            box-shadow: 0 10px 30px rgba(var(--p-rgb), 0.45);
             display: flex; align-items: center; justify-content: center; gap: 12px;
-            transition: all 0.2s ease;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .btn-action-ad:active { transform: scale(0.98); }
-        .btn-action-ad i { font-size: 1.1rem; background: rgba(255, 255, 255, 0.25); border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
+        .btn-action-ad:hover { transform: translateY(-2px); box-shadow: 0 14px 35px rgba(var(--p-rgb), 0.6); }
+        .btn-action-ad:active { transform: scale(0.97); }
+        .btn-action-ad i { font-size: 1.1rem; background: rgba(5, 7, 14, 0.15); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
 
         .btn-primary {
-            width: 100%; padding: 15px; border: none; border-radius: 14px;
+            width: 100%; padding: 15px; border: none; border-radius: 16px;
             background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: #ffffff; font-weight: 700; font-size: 0.98rem;
-            cursor: pointer; box-shadow: 0 4px 18px rgba(var(--p-rgb), 0.25);
-            transition: transform 0.2s;
+            color: #05070e; font-weight: 800; font-size: 1rem;
+            cursor: pointer; box-shadow: 0 8px 22px rgba(var(--p-rgb), 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .btn-primary:active { transform: scale(0.98); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(var(--p-rgb), 0.5); }
+        .btn-primary:active { transform: scale(0.97); }
         .btn-primary:disabled { background: #1e293b !important; color: #64748b; box-shadow: none; cursor: not-allowed; }
 
-        /* Task Cell with Fixed Overflow */
+        /* List Cell */
         .list-cell {
             display: flex; align-items: center; justify-content: space-between; gap: 12px;
-            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
-            border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
-            transition: background 0.2s;
+            background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border);
+            border-radius: 18px; padding: 14px 18px; margin-bottom: 12px;
+            transition: all 0.25s ease;
         }
-        .list-cell img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+        .list-cell:hover { border-color: rgba(255,255,255,0.15); background: rgba(255, 255, 255, 0.055); transform: translateY(-1px); }
+        .list-cell img { width: 46px; height: 46px; border-radius: 14px; object-fit: cover; flex-shrink: 0; }
         .list-cell-info { flex: 1; min-width: 0; }
-        .list-cell-info h4 { font-size: 0.94rem; font-weight: 600; color: #fff; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; word-break: break-word; }
-        .list-cell-info p { font-size: 0.78rem; color: var(--text-sub); }
+        .list-cell-info h4 { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; word-break: break-word; }
+        .list-cell-info p { font-size: 0.8rem; color: var(--text-sub); }
 
-        .freq-badge { font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; white-space: nowrap; }
+        .freq-badge { font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; white-space: nowrap; }
         .freq-daily { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
         .freq-repeat { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
 
-        /* Timed Task Button Variations */
         .btn-task {
-            padding: 9px 15px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+            padding: 10px 16px; border-radius: 12px; font-size: 0.84rem; font-weight: 800;
             border: none; cursor: pointer; display: flex; align-items: center; gap: 6px;
             transition: all 0.2s; flex-shrink: 0; white-space: nowrap;
         }
@@ -191,7 +207,7 @@
         }
         .btn-task.claim {
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: #fff; box-shadow: 0 0 16px rgba(16, 185, 129, 0.6);
+            color: #fff; box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
             animation: pulse-green 1.3s infinite;
         }
         .btn-task.waiting {
@@ -208,18 +224,18 @@
 
         /* Form Inputs */
         .form-group { margin-bottom: 16px; text-align: left; }
-        .form-group label { display: block; margin-bottom: 6px; color: var(--text-sub); font-size: 0.86rem; font-weight: 500; }
+        .form-group label { display: block; margin-bottom: 6px; color: var(--text-sub); font-size: 0.86rem; font-weight: 600; }
         .form-control {
-            width: 100%; padding: 14px 16px; background: rgba(15, 23, 42, 0.8);
+            width: 100%; padding: 14px 16px; background: rgba(15, 23, 42, 0.85);
             border: 1px solid var(--border); border-radius: 14px; color: #ffffff;
-            font-family: inherit; font-size: 0.95rem; transition: border-color 0.2s;
+            font-family: inherit; font-size: 0.95rem; transition: border-color 0.2s, box-shadow 0.2s;
         }
-        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 12px rgba(var(--p-rgb), 0.25); }
+        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 15px rgba(var(--p-rgb), 0.25); }
 
         /* Leaderboard */
-        .lb-switch { display: flex; background: rgba(15, 23, 42, 0.8); padding: 4px; border-radius: 14px; margin-bottom: 16px; border: 1px solid var(--border); }
-        .lb-tab { flex: 1; padding: 10px; border: none; background: none; color: var(--text-sub); border-radius: 10px; font-weight: 600; font-family: inherit; cursor: pointer; }
-        .lb-tab.active { background: var(--surface); color: var(--primary); font-weight: 700; border: 1px solid var(--border); }
+        .lb-switch { display: flex; background: rgba(15, 23, 42, 0.85); padding: 5px; border-radius: 16px; margin-bottom: 16px; border: 1px solid var(--border); }
+        .lb-tab { flex: 1; padding: 11px; border: none; background: none; color: var(--text-sub); border-radius: 12px; font-weight: 700; font-family: inherit; cursor: pointer; transition: 0.2s; }
+        .lb-tab.active { background: var(--surface); color: var(--primary); box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: 1px solid var(--border); }
         .rank-tag { font-weight: 800; width: 34px; font-size: 1.1rem; }
         .rank-gold { color: #f59e0b; }
         .rank-silver { color: #94a3b8; }
@@ -227,43 +243,54 @@
 
         /* Chart */
         .chart-box { display: flex; align-items: flex-end; justify-content: space-between; height: 130px; padding-top: 15px; border-bottom: 1px solid var(--border); }
-        .chart-col { width: 10%; background: linear-gradient(180deg, var(--primary) 0%, rgba(var(--p-rgb), 0.05) 100%); border-radius: 6px 6px 0 0; }
-        .chart-dates { display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.72rem; color: var(--text-sub); }
+        .chart-col { width: 10%; background: linear-gradient(180deg, var(--primary) 0%, rgba(var(--p-rgb), 0.05) 100%); border-radius: 8px 8px 0 0; transition: height 0.5s ease; }
+        .chart-dates { display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.72rem; color: var(--text-sub); font-weight: 600; }
 
-        /* DOCKED BOTTOM BAR */
+        /* PROFESSIONAL FLOATING NAVIGATION BAR WITH DROP SHADOW AND DROP-DOWN ANIMATION */
         .floating-nav {
             position: fixed; bottom: 0; left: 0; right: 0; max-width: 460px; margin: 0 auto;
-            background: #090e1a;
+            background: rgba(7, 10, 18, 0.88);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
             border-top: 1px solid var(--border);
-            border-radius: 22px 22px 0 0;
+            border-radius: 28px 28px 0 0;
             display: flex; justify-content: space-around;
-            padding: 12px 6px calc(14px + env(safe-area-inset-bottom, 0px));
+            padding: 14px 8px calc(18px + env(safe-area-inset-bottom, 0px));
             z-index: 9999;
-            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 -20px 45px rgba(0, 0, 0, 0.85), 0 0 20px rgba(var(--p-rgb), 0.08);
+            animation: slideUpNav 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideUpNav {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
         .nav-link {
             background: none; border: none; color: #64748b; font-size: 0.75rem;
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
-            transition: all 0.25s; font-family: inherit; font-weight: 600; flex: 1; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; gap: 5px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); font-family: inherit; font-weight: 700; flex: 1; cursor: pointer;
         }
-        .nav-link i { font-size: 1.25rem; }
-        .nav-link.active { color: var(--primary); transform: translateY(-2px); }
+        .nav-link i { font-size: 1.35rem; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .nav-link:hover { color: #94a3b8; }
+        .nav-link.active { color: var(--primary); transform: translateY(-4px); }
+        .nav-link.active i { transform: scale(1.2); filter: drop-shadow(0 0 12px rgba(var(--p-rgb), 0.7)); }
 
         /* Popup Modal */
-        .popup-modal { position: fixed; inset: 0; background: rgba(9, 13, 22, 0.88); backdrop-filter: blur(8px); z-index: 10000; display: none; align-items: center; justify-content: center; }
-        .modal-card { background: #161e31; width: 88%; max-width: 350px; padding: 25px; border-radius: 22px; border: 1px solid var(--border); text-align: center; position: relative; }
+        .popup-modal { position: fixed; inset: 0; background: rgba(5, 7, 14, 0.88); backdrop-filter: blur(14px); z-index: 10000; display: none; align-items: center; justify-content: center; }
+        .modal-card { background: #12192b; width: 88%; max-width: 360px; padding: 28px; border-radius: 26px; border: 1px solid var(--border); text-align: center; position: relative; box-shadow: 0 20px 45px rgba(0,0,0,0.6); animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes scaleUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         .modal-card h2, .modal-card h3 { color: var(--primary); margin-bottom: 12px; }
-        .modal-close { position: absolute; top: 12px; right: 15px; background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer; }
+        .modal-close { position: absolute; top: 14px; right: 18px; background: none; border: none; color: #94a3b8; font-size: 1.6rem; cursor: pointer; transition: 0.2s; }
+        .modal-close:hover { color: #fff; }
 
         /* Loader */
-        #loader { position: fixed; inset: 0; background: #090d16; z-index: 10001; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .ring-spin { width: 44px; height: 44px; border: 3px solid rgba(255, 255, 255, 0.1); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+        #loader { position: fixed; inset: 0; background: #05070e; z-index: 10001; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .ring-spin { width: 50px; height: 50px; border: 3px solid rgba(255, 255, 255, 0.08); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
 
-    <div id="loader"><div class="ring-spin"></div><p id="loading-text" style="margin-top: 15px; color: #cbd5e1; font-weight: 500;">Initializing Ecosystem...</p></div>
+    <div id="loader"><div class="ring-spin"></div><p id="loading-text" style="margin-top: 18px; color: #cbd5e1; font-weight: 600; letter-spacing: 0.5px;">Initializing Ecosystem...</p></div>
     <div id="popup" class="popup-modal"><div class="modal-card"><button class="modal-close" onclick="closePopup()">&times;</button><div id="popup-body"></div></div></div>
 
     <div id="app">
@@ -286,11 +313,11 @@
 
                 <div class="metrics-grid">
                     <div class="metric-box">
-                        <div class="metric-top"><h4>Today's Ads</h4><i class="fas fa-play"></i></div>
+                        <div class="metric-top"><h4>Today's Ads</h4><i class="fas fa-play-circle"></i></div>
                         <p id="daily-ads">0/0</p>
                     </div>
                     <div class="metric-box">
-                        <div class="metric-top"><h4>Referrals</h4><i class="fas fa-users"></i></div>
+                        <div class="metric-top"><h4>Referrals</h4><i class="fas fa-user-friends"></i></div>
                         <p id="ref-count">0</p>
                     </div>
                     <div class="metric-box">
@@ -304,7 +331,7 @@
                 </div>
 
                 <div class="glass-card">
-                    <h3 style="font-size: 0.92rem; color: var(--text-sub); margin-bottom: 12px; font-weight: 600;">Last 7 Days Revenue</h3>
+                    <h3 style="font-size: 0.92rem; color: var(--text-sub); margin-bottom: 14px; font-weight: 700;">Last 7 Days Revenue</h3>
                     <div id="chart-area" class="chart-box"></div>
                     <div id="chart-days" class="chart-dates"></div>
                 </div>
@@ -320,10 +347,13 @@
                     <div class="progress-track"><div id="ad-progress-bar" class="progress-fill" style="width: 0%;"></div></div>
                 </div>
 
-                <h3 style="margin: 20px 0 12px; font-size: 1rem; color: #fff;">Watch Sponsored Ads</h3>
+                <h3 style="margin: 20px 0 12px; font-size: 1.05rem; color: #fff; font-weight: 700;">Watch Sponsored Ads</h3>
                 <div id="ad-task-area"></div>
+            </div>
 
-                <h3 style="margin: 24px 0 12px; font-size: 1rem; color: #fff;">Bonus Rewards & Videos</h3>
+            <!-- VIDEO TASKS PAGE -->
+            <div id="video-page" class="page">
+                <h3 style="margin: 0 0 14px; font-size: 1.15rem; color: #fff; font-weight: 700;"><i class="fas fa-video" style="color:var(--primary); margin-right:8px;"></i> Bonus Rewards & Videos</h3>
                 <div id="bonus-task-area"></div>
             </div>
 
@@ -340,15 +370,15 @@
             <!-- PROFILE PAGE -->
             <div id="profile-page" class="page">
                 <div class="glass-card" style="text-align: center;">
-                    <i class="fas fa-user-plus" style="font-size: 2.2rem; color: var(--primary); margin-bottom: 10px;"></i>
-                    <h3 style="color: #ffffff; font-size: 1.15rem;">Affiliate Program</h3>
-                    <p style="color: var(--text-sub); font-size: 0.85rem; margin-bottom: 15px;">Invite partners and earn passive bonuses on every validated signup.</p>
-                    <input type="text" id="ref-link-input" class="form-control" style="text-align: center; margin-bottom: 12px;" readonly>
+                    <i class="fas fa-user-plus" style="font-size: 2.2rem; color: var(--primary); margin-bottom: 12px;"></i>
+                    <h3 style="color: #ffffff; font-size: 1.15rem; font-weight: 700;">Affiliate Program</h3>
+                    <p style="color: var(--text-sub); font-size: 0.85rem; margin-bottom: 16px; line-height: 1.5;">Invite partners and earn passive bonuses on every validated signup.</p>
+                    <input type="text" id="ref-link-input" class="form-control" style="text-align: center; margin-bottom: 14px;" readonly>
                     <button onclick="copyRefLink()" class="btn-primary">Copy Affiliate Link</button>
                 </div>
 
                 <div class="glass-card">
-                    <h3 style="margin-bottom: 18px; color: #ffffff; font-size: 1.15rem;">Withdraw Earnings</h3>
+                    <h3 style="margin-bottom: 18px; color: #ffffff; font-size: 1.15rem; font-weight: 700;">Withdraw Earnings</h3>
                     <form id="withdraw-form">
                         <div class="form-group">
                             <label>Payment Method</label>
@@ -362,12 +392,12 @@
                             <label id="withdraw-amount-label">Amount</label>
                             <input type="number" id="w-amount" class="form-control" placeholder="0.00" required>
                         </div>
-                        <button type="submit" id="w-submit-btn" class="btn-primary" style="margin-top: 10px;">Submit Withdrawal</button>
+                        <button type="submit" id="w-submit-btn" class="btn-primary" style="margin-top: 12px;">Submit Withdrawal</button>
                     </form>
                 </div>
 
                 <div class="glass-card">
-                    <h3 style="margin-bottom: 15px; color: #ffffff; font-size: 1.1rem;">Transaction History</h3>
+                    <h3 style="margin-bottom: 15px; color: #ffffff; font-size: 1.1rem; font-weight: 700;">Transaction History</h3>
                     <div id="history-list"></div>
                 </div>
 
@@ -375,10 +405,11 @@
             </div>
         </main>
 
-        <!-- Solid Docked Bottom Navigation -->
+        <!-- Professional Floating Navigation Bar with Slide-Up Animation -->
         <nav class="floating-nav">
             <button class="nav-link active" onclick="navTo('home-page', this)"><i class="fas fa-home"></i> Home</button>
             <button class="nav-link" onclick="navTo('tasks-page', this)"><i class="fas fa-bolt"></i> Tasks</button>
+            <button class="nav-link" onclick="navTo('video-page', this)"><i class="fas fa-video"></i> Video</button>
             <button class="nav-link" onclick="navTo('leaderboard-page', this)"><i class="fas fa-trophy"></i> Ranks</button>
             <button class="nav-link" onclick="navTo('profile-page', this)"><i class="fas fa-user"></i> Wallet</button>
         </nav>
@@ -428,7 +459,9 @@
             JP: { name: "Japan", flag: "🇯🇵" },
             KR: { name: "South Korea", flag: "🇰🇷" },
             FR: { name: "France", flag: "🇫🇷" },
-            IT: { name: "Italy", flag: "🇮🇹" }
+            IT: { name: "Italy", flag: "🇮🇹" },
+            BR: { name: "Brazil", flag: "🇧🇷" },
+            PK: { name: "Pakistan", flag: "🇵🇰" }
         };
 
         function getCurrencyName() {
@@ -465,12 +498,12 @@
                 }
                 body {
                     background-image: 
-                        radial-gradient(circle at 10% 0%, rgba(${pRgb}, 0.2) 0%, transparent 40%),
-                        radial-gradient(circle at 90% 100%, rgba(${sRgb}, 0.16) 0%, transparent 45%) !important;
+                        radial-gradient(circle at 10% 5%, rgba(${pRgb}, 0.18) 0%, transparent 45%),
+                        radial-gradient(circle at 90% 95%, rgba(${sRgb}, 0.15) 0%, transparent 50%) !important;
                 }
             `;
-            if (tg.setHeaderColor) tg.setHeaderColor('#090d16');
-            if (tg.setBackgroundColor) tg.setBackgroundColor('#090d16');
+            if (tg.setHeaderColor) tg.setHeaderColor('#05070e');
+            if (tg.setBackgroundColor) tg.setBackgroundColor('#05070e');
         }
 
         function getCountryFlag(countryCode) {
@@ -698,8 +731,8 @@
             const breakTime = userState.breakUntil && now < userState.breakUntil;
             const limit = userState.dailyAdCount >= appConfig.dailyAdLimit;
 
-            if (breakTime) adDiv.innerHTML = `<button class="btn-action-ad" style="background:#1e293b; color:#64748b; box-shadow:none;" disabled><i class="fas fa-hourglass-half" style="background:#0f172a; color:#94a3b8;"></i> Cool down: ${Math.ceil((userState.breakUntil - now)/60000)} Mins</button>`;
-            else if (limit) adDiv.innerHTML = `<button class="btn-action-ad" style="background:#1e293b; color:#64748b; box-shadow:none;" disabled><i class="fas fa-check-circle" style="background:#0f172a; color:#94a3b8;"></i> Daily Ad Cap Reached</button>`;
+            if (breakTime) adDiv.innerHTML = `<button class="btn-action-ad" style="background:#1e293b; color:#64748b; box-shadow:none;" disabled><i class="fas fa-hourglass-half" style="background:#05070e; color:#94a3b8;"></i> Cool down: ${Math.ceil((userState.breakUntil - now)/60000)} Mins</button>`;
+            else if (limit) adDiv.innerHTML = `<button class="btn-action-ad" style="background:#1e293b; color:#64748b; box-shadow:none;" disabled><i class="fas fa-check-circle" style="background:#05070e; color:#94a3b8;"></i> Daily Ad Cap Reached</button>`;
             else adDiv.innerHTML = `<button class="btn-action-ad" onclick="watchAd()"><i class="fas fa-play"></i> Watch Sponsored Ad & Earn</button>`;
 
             const bDiv = document.getElementById('bonus-task-area'); bDiv.innerHTML = '';
@@ -734,19 +767,21 @@
                             buttonHtml = `<button class="btn-task waiting" onclick="checkEarlyReturn('${k}', ${reqSeconds})"><i class="fas fa-clock"></i> ${remaining}s Left</button>`;
                         }
                     } else {
-                        buttonHtml = `<button class="btn-task start" onclick="startTimedTask('${k}', '${t.url}', ${reqSeconds})"><i class="fas fa-play-circle"></i> Watch (${reqSeconds}s)</button>`;
+                        buttonHtml = `<button class="btn-task start" onclick="startTimedTask('${k}', '${t.url}', ${reqSeconds}, '${t.allowedCountry || ''}', '${t.vpnLink || ''}')"><i class="fas fa-play-circle"></i> Watch (${reqSeconds}s)</button>`;
                     }
 
                     const freqBadge = isUnlimited 
                         ? `<span class="freq-badge freq-repeat">Unlimited</span>` 
                         : `<span class="freq-badge freq-daily">Daily (1x)</span>`;
 
+                    let countryInfo = t.allowedCountry ? `<br><span style="color:var(--primary); font-size:0.75rem;"><i class="fas fa-globe"></i> Req: ${getCountryFlag(t.allowedCountry)} ${t.allowedCountry}</span>` : '';
+
                     bDiv.innerHTML += `
                         <div class="list-cell" id="task-cell-${k}">
                             <img src="${t.icon || 'https://via.placeholder.com/40'}">
                             <div class="list-cell-info">
                                 <h4>${t.name} ${freqBadge}</h4>
-                                <p>+${t.reward} ${cur} • Watch for ${reqSeconds}s in YouTube</p>
+                                <p>+${t.reward} ${cur} • Watch for ${reqSeconds}s ${countryInfo}</p>
                             </div>
                             <div id="task-btn-wrap-${k}">${buttonHtml}</div>
                         </div>
@@ -755,7 +790,30 @@
             }
         }
 
-        function startTimedTask(taskId, url, seconds) {
+        async function startTimedTask(taskId, url, seconds, requiredCountry, vpnLink) {
+            if (requiredCountry) {
+                showPopup(`<h3>Checking VPN & Location...</h3><div class="ring-spin" style="margin:20px auto"></div>`);
+                const ipData = await getIpDetails();
+                const currentCountry = (ipData.country_code || '').toUpperCase();
+                
+                if (currentCountry !== requiredCountry.toUpperCase()) {
+                    const targetFlag = getCountryFlag(requiredCountry);
+                    let vpnBtnHtml = vpnLink ? `<button onclick="tg.openLink('${vpnLink}')" class="btn-primary" style="margin-top:12px; background:#f59e0b; color:#000;"><i class="fas fa-shield-alt"></i> Download Recommended VPN</button>` : '';
+                    showPopup(`
+                        <h3 style="color:var(--danger);"><i class="fas fa-globe"></i> VPN Required!</h3>
+                        <p style="color:#cbd5e1; font-size:0.9rem; line-height:1.6; margin-top:8px;">
+                            This task requires you to connect to <b>${targetFlag} ${countryMap[requiredCountry]?.name || requiredCountry}</b>.<br>
+                            Your current detected country is: <b>${getCountryFlag(currentCountry)} ${currentCountry}</b>.<br><br>
+                            Please turn on your VPN and select the correct country before proceeding.
+                        </p>
+                        ${vpnBtnHtml}
+                        <button onclick="closePopup()" class="btn-primary" style="margin-top:10px">Close</button>
+                    `);
+                    return;
+                }
+                closePopup();
+            }
+
             const now = Date.now();
             const session = {
                 taskId: taskId,
@@ -770,7 +828,7 @@
 
             showPopup(`
                 <h3><i class="fas fa-video"></i> Video Started!</h3>
-                <p style="color:#cbd5e1; font-size:0.9rem; line-height:1.6;">Please watch the full video on YouTube for at least <b>${seconds} seconds</b>.<br><br>⚠️ <b>Strict Warning:</b> If you return before completing the full ${seconds}s, coins will NOT be added!</p>
+                <p style="color:#cbd5e1; font-size:0.9rem; line-height:1.6;">Please watch the full video for at least <b>${seconds} seconds</b>.<br><br>⚠️ <b>Strict Warning:</b> If you return before completing the full ${seconds}s, coins will NOT be added!</p>
                 <button onclick="closePopup()" class="btn-primary" style="margin-top:15px">Watching Video Now</button>
             `);
         }
@@ -785,7 +843,7 @@
             if (remaining > 0) {
                 showPopup(`
                     <h3 style="color:var(--danger);"><i class="fas fa-ban"></i> Watch Time Incomplete!</h3>
-                    <p style="color:#cbd5e1; font-size:0.92rem; margin:10px 0; line-height:1.6;">You only watched for <b>${elapsed} seconds</b>!<br>You still need to stay on YouTube for <b>${remaining} more seconds</b>.<br><br>Early returns do not qualify for rewards.</p>
+                    <p style="color:#cbd5e1; font-size:0.92rem; margin:10px 0; line-height:1.6;">You only watched for <b>${elapsed} seconds</b>!<br>You still need to stay for <b>${remaining} more seconds</b>.<br><br>Early returns do not qualify for rewards.</p>
                     <button onclick="closePopup()" class="btn-primary">Return & Finish Watching</button>
                 `);
             } else {
@@ -970,7 +1028,6 @@
             else return currentMins >= startMins || currentMins <= endMins;
         }
 
-        // 🔥 WATCH SPONSORED AD (STRICT 8-SECOND VALIDATION) 🔥
         async function watchAd() {
             if (appConfig.workStartTime && appConfig.workEndTime) {
                 if (!isWithinWorkingHours(appConfig.workStartTime, appConfig.workEndTime)) {
@@ -1022,7 +1079,7 @@
                 
                 let p;
                 const zoneId = (appConfig.adZoneId || '').trim();
-                const adStartTime = Date.now(); // ⏱️ Start 8-second timer
+                const adStartTime = Date.now();
 
                 if (appConfig.activeAdNetwork === 'adspark') { 
                     if (typeof window.showAdspark !== 'function') throw new Error("Ad SDK is warming up, retry in 3 seconds."); 
@@ -1039,7 +1096,6 @@
                 await p; 
                 closePopup();
 
-                // 🛑 8-SECOND STRICT VALIDATION CHECK
                 const elapsedAdTime = Math.floor((Date.now() - adStartTime) / 1000);
                 if (elapsedAdTime < 8) {
                     showPopup(`
@@ -1050,7 +1106,7 @@
                         </p>
                         <button onclick="closePopup()" class="btn-primary">I Understand</button>
                     `);
-                    return; // Abort reward
+                    return;
                 }
                 
                 const v = appConfig.adValue || 0; 
