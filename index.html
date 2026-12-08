@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -427,6 +426,7 @@
         let leaderboard = { ref: [], earn: [] };
         let transactions = [];
         let isAdSdkLoaded = false;
+        let activeWatchTaskKey = null; // Track current watching task
 
         const countryMap = {
             US: { name: "United States", flag: "🇺🇸" },
@@ -541,8 +541,30 @@
 
                 setInterval(checkActiveTaskTimers, 1000);
 
+                // 🛑 BACKGROUND RETURN DETECTION: If user returns before timer ends
                 document.addEventListener('visibilitychange', () => {
                     if (document.visibilityState === 'visible') {
+                        if (activeWatchTaskKey) {
+                            const session = JSON.parse(localStorage.getItem(`task_watch_${activeWatchTaskKey}`) || 'null');
+                            if (session && session.status === 'watching') {
+                                const elapsed = Math.floor((Date.now() - session.startTime) / 1000);
+                                if (elapsed < session.reqSeconds) {
+                                    // Task Failed - Terminate Session
+                                    localStorage.removeItem(`task_watch_${activeWatchTaskKey}`);
+                                    activeWatchTaskKey = null;
+                                    renderTasks();
+
+                                    showPopup(`
+                                        <h3 style="color:var(--danger);"><i class="fas fa-ban"></i> Task Incomplete!</h3>
+                                        <p style="color:#cbd5e1; font-size:0.9rem; line-height:1.6; margin-top:10px;">
+                                            You returned to the bot before completing the full video duration!<br><br>
+                                            ⚠️ <b>Warning:</b> The timer has been terminated. You did not watch the video fully, so no coins will be awarded. Please watch completely from the start next time.
+                                        </p>
+                                        <button onclick="closePopup()" class="btn-primary" style="margin-top:15px;">I Understand</button>
+                                    `);
+                                }
+                            }
+                        }
                         checkActiveTaskTimers();
                     }
                 });
@@ -810,6 +832,7 @@
                 status: 'watching'
             };
             localStorage.setItem(`task_watch_${taskId}`, JSON.stringify(session));
+            activeWatchTaskKey = taskId; // Track active task
 
             if (tg.openLink) tg.openLink(url); else window.open(url, '_blank');
             renderTasks();
@@ -829,8 +852,8 @@
             const remaining = reqSeconds - elapsed;
 
             if (remaining > 0) {
-                // 🛑 STRICT RULE: Task session is deleted immediately on early return!
                 localStorage.removeItem(`task_watch_${taskId}`);
+                activeWatchTaskKey = null;
                 renderTasks();
 
                 showPopup(`
@@ -877,6 +900,7 @@
             const elapsed = Math.floor((Date.now() - session.startTime) / 1000);
             if (elapsed < session.reqSeconds) {
                 localStorage.removeItem(`task_watch_${taskId}`);
+                activeWatchTaskKey = null;
                 renderTasks();
                 alert(`Task failed: You only watched for ${elapsed}s out of required ${session.reqSeconds}s.`);
                 return;
@@ -893,6 +917,7 @@
 
                 await db.ref(`users/${tgUser.id}/balance`).set(firebase.database.ServerValue.increment(reward));
                 localStorage.removeItem(`task_watch_${taskId}`);
+                activeWatchTaskKey = null;
                 closePopup();
 
                 const repeatText = isUnlimited 
