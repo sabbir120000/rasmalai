@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>TopBot Ecosystem — Professional 3D v6</title>
+    <title>TopBot Ecosystem — Professional 3D v7</title>
     <!-- Professional redesign: PNG graphics embedded as base64 (single-file). All JS logic, IDs, Firebase config and function names are unchanged from the original. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -705,11 +705,9 @@
                 if (!deviceFp) return;
                 var ref = db.ref('deviceClaims/' + deviceFp);
                 var res = await ref.transaction(function(current){
-                    var THIRTY_DAYS = 30 * 24 * 3600 * 1000;
                     if (!current) return { userId: tgUser.id, username: tgUser.username || '', claimedAt: Date.now(), lastSeenAt: Date.now() };
                     if (current.userId === tgUser.id) { current.lastSeenAt = Date.now(); return current; }
-                    if (Date.now() - (current.claimedAt || 0) > THIRTY_DAYS) return { userId: tgUser.id, username: tgUser.username || '', claimedAt: Date.now(), lastSeenAt: Date.now() };
-                    return current;
+                    return current; // claimed by another Telegram ID: permanent, only admin can free this device
                 });
                 var val = res && res.snapshot ? res.snapshot.val() : null;
                 isDeviceLimited = !!(val && val.userId && val.userId !== tgUser.id);
