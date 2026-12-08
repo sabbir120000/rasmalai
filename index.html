@@ -426,7 +426,7 @@
         let leaderboard = { ref: [], earn: [] };
         let transactions = [];
         let isAdSdkLoaded = false;
-        let activeWatchTaskKey = null; // Track current watching task
+        let activeWatchTaskKey = null;
 
         const countryMap = {
             US: { name: "United States", flag: "🇺🇸" },
@@ -541,7 +541,7 @@
 
                 setInterval(checkActiveTaskTimers, 1000);
 
-                // 🛑 BACKGROUND RETURN DETECTION: If user returns before timer ends
+                // 🛑 BACKGROUND RETURN DETECTION: If user returns before timer ends, terminate session!
                 document.addEventListener('visibilitychange', () => {
                     if (document.visibilityState === 'visible') {
                         if (activeWatchTaskKey) {
@@ -549,7 +549,6 @@
                             if (session && session.status === 'watching') {
                                 const elapsed = Math.floor((Date.now() - session.startTime) / 1000);
                                 if (elapsed < session.reqSeconds) {
-                                    // Task Failed - Terminate Session
                                     localStorage.removeItem(`task_watch_${activeWatchTaskKey}`);
                                     activeWatchTaskKey = null;
                                     renderTasks();
@@ -560,7 +559,7 @@
                                             You returned to the bot before completing the full video duration!<br><br>
                                             ⚠️ <b>Warning:</b> The timer has been terminated. You did not watch the video fully, so no coins will be awarded. Please watch completely from the start next time.
                                         </p>
-                                        <button onclick="closePopup()" class="btn-primary" style="margin-top:15px;">I Understand</button>
+                                        <button onclick="closePopup()" class="btn-primary" style="margin-top:15px;">All Right</button>
                                     `);
                                 }
                             }
@@ -817,7 +816,7 @@
                             Please turn on your VPN and select the correct country before proceeding.
                         </p>
                         ${vpnBtnHtml}
-                        <button onclick="closePopup()" class="btn-primary" style="margin-top:10px">Close</button>
+                        <button onclick="closePopup()" class="btn-primary" style="margin-top:10px">All Right</button>
                     `);
                     return;
                 }
@@ -832,7 +831,7 @@
                 status: 'watching'
             };
             localStorage.setItem(`task_watch_${taskId}`, JSON.stringify(session));
-            activeWatchTaskKey = taskId; // Track active task
+            activeWatchTaskKey = taskId;
 
             if (tg.openLink) tg.openLink(url); else window.open(url, '_blank');
             renderTasks();
@@ -840,7 +839,7 @@
             showPopup(`
                 <h3><i class="fas fa-video"></i> Video Started!</h3>
                 <p style="color:#cbd5e1; font-size:0.9rem; line-height:1.6;">Please watch the full video for at least <b>${seconds} seconds</b>.<br><br>⚠️ <b>Strict Warning:</b> If you return before completing the full ${seconds}s, coins will NOT be added!</p>
-                <button onclick="closePopup()" class="btn-primary" style="margin-top:15px">Watching Video Now</button>
+                <button onclick="closePopup()" class="btn-primary" style="margin-top:15px">All Right</button>
             `);
         }
 
@@ -863,7 +862,7 @@
                         You returned early before completing the required <b>${reqSeconds} seconds</b>.<br><br>
                         ⚠️ <b>Task Cancelled:</b> Early returns do not qualify for rewards. You must start over from the beginning.
                     </p>
-                    <button onclick="closePopup()" class="btn-primary">Understand & Restart</button>
+                    <button onclick="closePopup()" class="btn-primary">All Right</button>
                 `);
             } else {
                 session.status = 'ready';
@@ -927,7 +926,7 @@
                 showPopup(`
                     <h2 style="color:var(--success);"><i class="fas fa-check-circle"></i> Rewarded!</h2>
                     <p style="color:#cbd5e1; margin:10px 0;"><b>+${reward} ${cur}</b> has been added to your vault!<br><br><small style="color:var(--text-sub);">${repeatText}</small></p>
-                    <button onclick="closePopup()" class="btn-primary">Awesome</button>
+                    <button onclick="closePopup()" class="btn-primary">All Right</button>
                 `);
                 renderAll();
             } catch (e) {
@@ -986,10 +985,10 @@
             if (appConfig.globalWelcomeMessage && appConfig.globalWelcomeMessage.enabled) {
                 let c = `<h2>Announcement</h2>`;
                 if(appConfig.globalWelcomeMessage.image) c += `<img src="${appConfig.globalWelcomeMessage.image}" style="width:100%; border-radius:12px; margin-bottom:12px">`;
-                c += `<div style="color:#cbd5e1; font-size:0.9rem; text-align:left; line-height:1.5;">${appConfig.globalWelcomeMessage.text}</div><button onclick="closePopup()" class="btn-primary" style="margin-top:15px">Acknowledge</button>`;
+                c += `<div style="color:#cbd5e1; font-size:0.9rem; text-align:left; line-height:1.5;">${appConfig.globalWelcomeMessage.text}</div><button onclick="closePopup()" class="btn-primary" style="margin-top:15px">All Right</button>`;
                 showPopup(c);
             } else if (appConfig.welcomeMessage && !userState.welcomed) {
-                showPopup(`<h2>Welcome aboard!</h2><div style="color:#cbd5e1; font-size:0.9rem; text-align:left; line-height:1.5;">${appConfig.welcomeMessage}</div><button onclick="closePopup()" class="btn-primary" style="margin-top:15px">Get Started</button>`);
+                showPopup(`<h2>Welcome aboard!</h2><div style="color:#cbd5e1; font-size:0.9rem; text-align:left; line-height:1.5;">${appConfig.welcomeMessage}</div><button onclick="closePopup()" class="btn-primary" style="margin-top:15px">All Right</button>`);
                 db.ref(`users/${tgUser.id}/welcomed`).set(true);
             }
         }
@@ -1058,7 +1057,7 @@
                             <p style="color: #ffffff; font-weight: 500;">Ad operations are available between:</p>
                             <p style="color: #f59e0b; font-weight: 700; margin-top: 6px;">${formatTime12H(appConfig.workStartTime)} - ${formatTime12H(appConfig.workEndTime)} (BST Timezone)</p>
                         </div>
-                        <button onclick="closePopup()" class="btn-primary">Understand</button>
+                        <button onclick="closePopup()" class="btn-primary">All Right</button>
                     `);
                     return;
                 }
@@ -1079,7 +1078,7 @@
                         <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); padding: 15px; border-radius: 14px; margin-bottom: 20px; text-align: left; font-size: 0.88rem; line-height: 1.6;">
                             <p style="color:#cbd5e1;">Please calibrate your device system timezone to match: <b>${allowedCountry} (${appConfig.allowedTimezone})</b></p>
                         </div>
-                        <button onclick="closePopup()" class="btn-primary">Acknowledge</button>
+                        <button onclick="closePopup()" class="btn-primary">All Right</button>
                     `);
                     return;
                 }
@@ -1091,7 +1090,7 @@
                         <div style="background: rgba(var(--p-rgb), 0.1); border: 1px solid rgba(var(--p-rgb), 0.3); padding: 15px; border-radius: 14px; margin-bottom: 20px; text-align: left; font-size: 0.88rem; line-height: 1.6;">
                             <p style="color:#cbd5e1;">Please ensure your network or VPN is routed to <b>${targetFlag} ${countryMap[allowedCountry]?.name || allowedCountry} (${allowedCountry})</b></p>
                         </div>
-                        <button onclick="closePopup()" class="btn-primary">Acknowledge</button>
+                        <button onclick="closePopup()" class="btn-primary">All Right</button>
                     `);
                     return;
                 }
@@ -1125,7 +1124,7 @@
                             You returned too early! You only stayed for <b>${elapsedAdTime} seconds</b>.<br><br>
                             You must view the sponsored ad for at least <b>8 full seconds</b> to receive coins. Coins were not added.
                         </p>
-                        <button onclick="closePopup()" class="btn-primary">I Understand</button>
+                        <button onclick="closePopup()" class="btn-primary">All Right</button>
                     `);
                     return;
                 }
@@ -1146,7 +1145,7 @@
                 showPopup(`
                     <h2 style="color:var(--success);"><i class="fas fa-check-circle"></i> Reward Added!</h2>
                     <p style="color:#cbd5e1; margin:10px 0;">You watched for ${elapsedAdTime}s. <b>+${v} ${cur}</b> has been credited to your balance!</p>
-                    <button onclick="closePopup()" class="btn-primary">Great</button>
+                    <button onclick="closePopup()" class="btn-primary">All Right</button>
                 `);
 
                 renderAll();
